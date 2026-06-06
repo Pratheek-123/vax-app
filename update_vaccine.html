@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Update Vaccine</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+<div class="container form-container">
+
+    <h1>✏ Update Vaccine</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="vaccine_name"
+               value="{{ vaccine.vaccine_name }}"
+               required>
+
+        <label>Vaccination Date</label>
+
+        <input type="date"
+               name="vaccine_date"
+               value="{{ vaccine.vaccine_date }}"
+               required>
+
+        <label>Next Due Date</label>
+
+        <input type="date"
+               name="next_due_date"
+               value="{{ vaccine.next_due_date }}"
+               required>
+
+        <button type="submit">
+
+            Update Vaccine
+
+        </button>
+
+    </form>
+
+    <a href="/" class="back-btn">
+
+        ← Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

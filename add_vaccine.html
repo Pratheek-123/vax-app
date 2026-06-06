@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Add Vaccine</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+<div class="container form-container">
+
+    <h1>💉 Add Vaccine</h1>
+
+    <form method="POST">
+
+        <label>Select Patient</label>
+
+        <select name="patient_id" required>
+
+            {% for patient in patients %}
+
+            <option value="{{ patient.id }}">
+                {{ patient.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <input type="text"
+               name="vaccine_name"
+               placeholder="Vaccine Name"
+               required>
+
+        <label>Vaccination Date</label>
+
+        <input type="date"
+               name="vaccine_date"
+               required>
+
+        <label>Next Due Date</label>
+
+        <input type="date"
+               name="next_due_date"
+               required>
+
+        <button type="submit">
+
+            Save Vaccine
+
+        </button>
+
+    </form>
+
+    <a href="/" class="back-btn">
+
+        ← Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

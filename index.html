@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vaccine Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💉 Vaccine Management Dashboard</h1>
+
+    <div class="dashboard-boxes">
+
+        <div class="box blue">
+            <h2>{{ total }}</h2>
+            <p>Total Vaccines</p>
+        </div>
+
+        <div class="box green-box">
+            <h2>{{ protected }}</h2>
+            <p>Protected</p>
+        </div>
+
+        <div class="box yellow-box">
+            <h2>{{ upcoming }}</h2>
+            <p>Due Today</p>
+        </div>
+
+        <div class="box red-box">
+            <h2>{{ missed }}</h2>
+            <p>Missed</p>
+        </div>
+
+    </div>
+
+    <div class="top-buttons">
+
+        <a href="/add_user" class="btn">
+            ➕ Register Patient
+        </a>
+
+        <a href="/add_vaccine" class="btn">
+            💉 Add Vaccine
+        </a>
+
+    </div>
+
+    <form method="GET">
+
+        <input type="text"
+               name="search"
+               placeholder="Search Patient Name">
+
+    </form>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Patient</th>
+
+                <th>Vaccine</th>
+
+                <th>Vaccine Date</th>
+
+                <th>Next Due Date</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for record in records %}
+
+            <tr>
+
+                <td>{{ record.id }}</td>
+
+                <td>{{ record.name }}</td>
+
+                <td>{{ record.vaccine }}</td>
+
+                <td>{{ record.vaccine_date }}</td>
+
+                <td>{{ record.next_due_date }}</td>
+
+                <td>
+
+                   {% if record.status == 'Vaccinated' %}
+
+<span class="status blue">
+    🔵 Vaccinated
+</span>
+
+{% elif record.status == 'Protected' %}
+
+<span class="status green">
+    🟢 Protected
+</span>
+
+{% elif record.status == 'Due Today' %}
+
+<span class="status yellow">
+    🟡 Due Today
+</span>
+
+{% else %}
+
+<span class="status red">
+    🔴 Missed
+</span>
+
+{% endif %}
+                </td>
+<<td>
+    <div class="action-buttons">
+
+        <a href="/update_vaccine/{{ record.id }}"
+           class="edit-btn">
+            Edit
+        </a>
+
+        <a href="/mark_taken/{{ record.id }}"
+   class="taken-btn"
+   onclick="return confirm('Mark vaccine as taken?')">
+   Mark Taken
+        </a>
+        <a href="/delete_vaccine/{{ record.id }}"
+           class="delete-btn"
+           onclick="return confirm('Delete this vaccine record?')">
+            Delete Vaccine
+        </a>
+
+        <a href="/delete_patient/{{ record.patient_id }}"
+           class="delete-btn"
+           onclick="return confirm('Delete this patient and all vaccine records?')">
+            Delete Patient
+        </a>
+
+    </div>
+</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
